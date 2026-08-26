@@ -1,0 +1,10 @@
+{
+  "name": "Simulador de ecosistemas",
+  "short_name": "Ecosistema",
+  "description": "Simulación de poblaciones, recursos y clima con Web Worker, Shared Worker y Service Worker",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#0e1a14",
+  "theme_color": "#0e1a14",
+  "icons": []
+}

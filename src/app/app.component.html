@@ -1,0 +1,58 @@
+<div class="dashboard">
+  <header class="dashboard-header">
+    <span class="dashboard-eyebrow">Estación de campo · Angular</span>
+    <h1>Simulador de ecosistemas</h1>
+    <p class="dashboard-subtitle">
+      Pasto, conejos y zorros evolucionan en un Web Worker con memoria compartida,
+      mientras un Shared Worker sincroniza el clima entre pestañas y un Service Worker mantiene la
+      aplicación disponible sin conexión.
+    </p>
+  </header>
+
+  <section class="readout-strip">
+    <article class="readout-card readout-card--grass">
+      <span class="readout-label">Pasto</span>
+      <span class="readout-value">{{ (simulationEngine.latestSnapshot()?.grass ?? 0) | number: '1.0-0' }}</span>
+    </article>
+    <article class="readout-card readout-card--rabbits">
+      <span class="readout-label">Conejos</span>
+      <span class="readout-value">{{ (simulationEngine.latestSnapshot()?.rabbits ?? 0) | number: '1.0-0' }}</span>
+    </article>
+    <article class="readout-card readout-card--foxes">
+      <span class="readout-label">Zorros</span>
+      <span class="readout-value">{{ (simulationEngine.latestSnapshot()?.foxes ?? 0) | number: '1.0-0' }}</span>
+    </article>
+    <article class="readout-card readout-card--ticks">
+      <span class="readout-label">Ciclos</span>
+      <span class="readout-value">{{ simulationEngine.latestSnapshot()?.tickCount ?? 0 }}</span>
+    </article>
+  </section>
+
+  <section class="chart-section">
+    <eco-population-chart [populationHistory]="simulationEngine.history()" />
+  </section>
+
+  <section class="panel-grid">
+    <eco-control-panel [isRunning]="simulationEngine.isRunning()" (startRequested)="simulationEngine.start()"
+      (pauseRequested)="simulationEngine.pause()" (resetRequested)="simulationEngine.reset()"
+      (parametersChanged)="onParametersChanged($event)" />
+
+    <eco-environment-panel [environment]="simulationEngine.latestSnapshot()?.environment ?? null"
+      (environmentChanged)="onEnvironmentChanged($event)" />
+
+    <eco-region-panel [connectedRegions]="regionSync.connectedRegions()"
+      [latestClimateEvent]="regionSync.latestClimateEvent()"
+      [isSharedWorkerAvailable]="regionSync.isSharedWorkerAvailable()"
+      [isServiceWorkerActive]="serviceWorkerManager.isServiceWorkerActive()"
+      [isCrossOriginIsolated]="serviceWorkerManager.isCrossOriginIsolated()"
+      (climateEventTriggered)="onClimateEventTriggered($event)" />
+  </section>
+
+  @if (!simulationEngine.isSharedMemoryAvailable()) {
+  <p class="isolation-warning">
+    SharedArrayBuffer no está disponible en este contexto. Sirve la aplicación con las cabeceras
+    Cross-Origin-Opener-Policy y Cross-Origin-Embedder-Policy (el Service Worker las añade tras la
+    primera recarga) para activar la memoria compartida.
+  </p>
+  }
+</div>

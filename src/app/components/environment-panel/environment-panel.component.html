@@ -1,0 +1,45 @@
+<section class="environment-panel">
+  <header class="panel-header">
+    <span class="panel-eyebrow">Condiciones ambientales</span>
+    <h2>Clima de la región</h2>
+  </header>
+
+  <div class="parameter-field">
+    <label for="temperature">Temperatura (°C)</label>
+    <input
+      id="temperature"
+      type="range"
+      min="-5"
+      max="45"
+      step="1"
+      [(ngModel)]="temperatureInput"
+      (ngModelChange)="onEnvironmentInputChange()"
+    />
+    <span class="parameter-value">{{ temperatureInput }} °C</span>
+  </div>
+
+  <div class="parameter-field">
+    <label for="rainfall">Lluvia (%)</label>
+    <input
+      id="rainfall"
+      type="range"
+      min="0"
+      max="100"
+      step="1"
+      [(ngModel)]="rainfallInput"
+      (ngModelChange)="onEnvironmentInputChange()"
+    />
+    <span class="parameter-value">{{ rainfallInput }} %</span>
+  </div>
+
+  @if (environment) {
+    <dl class="environment-readout">
+      <dt>Estación</dt>
+      <dd>{{ seasonLabels[environment.season] }}</dd>
+      <dt>Temperatura real</dt>
+      <dd>{{ environment.temperature | number: '1.0-1' }} °C</dd>
+      <dt>Lluvia real</dt>
+      <dd>{{ environment.rainfall | number: '1.0-1' }} %</dd>
+    </dl>
+  }
+</section>

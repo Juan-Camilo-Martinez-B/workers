@@ -1,0 +1,37 @@
+<section class="region-panel">
+  <header class="panel-header">
+    <span class="panel-eyebrow">Shared Worker · Service Worker</span>
+    <h2>Coordinación entre regiones</h2>
+  </header>
+
+  <ul class="status-list">
+    <li class="status-item">
+      <span class="status-dot" [class.status-dot--active]="isSharedWorkerAvailable"></span>
+      Regiones conectadas (pestañas): <strong>{{ connectedRegions }}</strong>
+    </li>
+    <li class="status-item">
+      <span class="status-dot" [class.status-dot--active]="isServiceWorkerActive"></span>
+      Service Worker: {{ isServiceWorkerActive ? 'activo' : 'registrando…' }}
+    </li>
+    <li class="status-item">
+      <span class="status-dot" [class.status-dot--active]="isCrossOriginIsolated"></span>
+      Aislamiento de origen cruzado: {{ isCrossOriginIsolated ? 'habilitado' : 'pendiente (recarga la página)' }}
+    </li>
+  </ul>
+
+  <div class="button-row">
+    <button type="button" class="event-button event-button--drought" (click)="triggerDroughtEvent()">
+      Provocar sequía
+    </button>
+    <button type="button" class="event-button event-button--storm" (click)="triggerStormEvent()">
+      Provocar tormenta
+    </button>
+  </div>
+
+  @if (latestClimateEvent) {
+    <p class="climate-event-readout">
+      Último evento global: <strong>{{ latestClimateEvent.name }}</strong>
+      ({{ latestClimateEvent.issuedAt | date: 'HH:mm:ss' }})
+    </p>
+  }
+</section>

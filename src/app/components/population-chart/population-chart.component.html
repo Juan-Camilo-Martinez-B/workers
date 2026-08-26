@@ -1,0 +1,13 @@
+<div class="chart-wrapper">
+  <canvas #chartCanvas width="720" height="260" class="chart-canvas"></canvas>
+
+  <ul class="chart-legend">
+    <li class="legend-item legend-item--grass">Pasto (recurso)</li>
+    <li class="legend-item legend-item--rabbits">Conejos (presa)</li>
+    <li class="legend-item legend-item--foxes">Zorros (depredador)</li>
+  </ul>
+
+  @if (populationHistory.length < 2) {
+    <p class="chart-empty-state">Inicia la simulación para ver la evolución de la población.</p>
+  }
+</div>

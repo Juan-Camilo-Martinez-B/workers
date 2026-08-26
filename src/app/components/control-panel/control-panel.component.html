@@ -1,0 +1,58 @@
+<section class="control-panel">
+  <header class="panel-header">
+    <span class="panel-eyebrow">Worker de simulación</span>
+    <h2>Motor del ecosistema</h2>
+  </header>
+
+  <div class="button-row">
+    <button
+      type="button"
+      class="action-button action-button--start"
+      [disabled]="isRunning"
+      (click)="startRequested.emit()"
+    >
+      Iniciar
+    </button>
+
+    <button
+      type="button"
+      class="action-button action-button--pause"
+      [disabled]="!isRunning"
+      (click)="pauseRequested.emit()"
+    >
+      Pausar
+    </button>
+
+    <button type="button" class="action-button action-button--reset" (click)="resetRequested.emit()">
+      Reiniciar
+    </button>
+  </div>
+
+  <div class="parameter-field">
+    <label for="grassGrowthRate">Crecimiento del pasto</label>
+    <input
+      id="grassGrowthRate"
+      type="range"
+      min="0.02"
+      max="0.2"
+      step="0.01"
+      [(ngModel)]="grassGrowthRateInput"
+      (ngModelChange)="onGrassGrowthRateChange($event)"
+    />
+    <span class="parameter-value">{{ grassGrowthRateInput | number: '1.2-2' }}</span>
+  </div>
+
+  <div class="parameter-field">
+    <label for="predationRate">Tasa de depredación</label>
+    <input
+      id="predationRate"
+      type="range"
+      min="0.0002"
+      max="0.002"
+      step="0.0002"
+      [(ngModel)]="predationRateInput"
+      (ngModelChange)="onPredationRateChange($event)"
+    />
+    <span class="parameter-value">{{ predationRateInput | number: '1.4-4' }}</span>
+  </div>
+</section>

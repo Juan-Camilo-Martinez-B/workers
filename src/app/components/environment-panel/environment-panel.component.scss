@@ -1,0 +1,75 @@
+.environment-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  padding: 1.5rem;
+  background: var(--color-panel-surface);
+  border: 1px solid var(--color-hairline);
+  border-radius: 6px;
+}
+
+.panel-header {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.panel-eyebrow {
+  font-family: var(--font-data);
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-water-blue);
+}
+
+h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  color: var(--color-mist);
+}
+
+.parameter-field {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 0.4rem 0.75rem;
+}
+
+.parameter-field label {
+  grid-column: 1 / -1;
+  font-size: 0.8rem;
+  color: var(--color-fog);
+}
+
+.parameter-field input[type='range'] {
+  accent-color: var(--color-grass-green);
+}
+
+.parameter-value {
+  font-family: var(--font-data);
+  font-size: 0.78rem;
+  color: var(--color-grass-green);
+  text-align: right;
+}
+
+.environment-readout {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.35rem 1rem;
+  margin: 0;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--color-hairline);
+  font-family: var(--font-data);
+  font-size: 0.8rem;
+}
+
+.environment-readout dt {
+  color: var(--color-fog);
+}
+
+.environment-readout dd {
+  margin: 0;
+  color: var(--color-mist);
+  text-align: right;
+}

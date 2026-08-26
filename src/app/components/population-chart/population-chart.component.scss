@@ -1,0 +1,67 @@
+.chart-wrapper {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.chart-canvas {
+  width: 100%;
+  height: 260px;
+  background: var(--color-topo-surface);
+  border: 1px solid var(--color-hairline);
+  border-radius: 4px;
+}
+
+.chart-legend {
+  display: flex;
+  gap: 1.5rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-data);
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.legend-item {
+  position: relative;
+  padding-left: 1.1rem;
+  color: var(--color-fog);
+}
+
+.legend-item::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 0.65rem;
+  height: 0.65rem;
+  border-radius: 2px;
+}
+
+.legend-item--grass::before {
+  background: var(--color-grass-green);
+}
+
+.legend-item--rabbits::before {
+  background: var(--color-sun-yellow);
+}
+
+.legend-item--foxes::before {
+  background: var(--color-water-blue);
+}
+
+.chart-empty-state {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  color: var(--color-fog);
+  font-size: 0.85rem;
+  pointer-events: none;
+}

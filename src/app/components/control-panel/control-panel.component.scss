@@ -1,0 +1,97 @@
+.control-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  padding: 1.5rem;
+  background: var(--color-panel-surface);
+  border: 1px solid var(--color-hairline);
+  border-radius: 6px;
+}
+
+.panel-header {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.panel-eyebrow {
+  font-family: var(--font-data);
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-sun-yellow);
+}
+
+h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  color: var(--color-mist);
+}
+
+.button-row {
+  display: flex;
+  gap: 0.6rem;
+}
+
+.action-button {
+  flex: 1;
+  padding: 0.6rem 0.75rem;
+  border-radius: 4px;
+  border: 1px solid transparent;
+  font-family: var(--font-data);
+  font-size: 0.78rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: transform 120ms ease, opacity 120ms ease;
+}
+
+.action-button:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.action-button:not(:disabled):hover {
+  transform: translateY(-1px);
+}
+
+.action-button--start {
+  background: var(--color-grass-green);
+  color: var(--color-deep-forest);
+}
+
+.action-button--pause {
+  background: var(--color-sun-yellow);
+  color: var(--color-deep-forest);
+}
+
+.action-button--reset {
+  background: transparent;
+  border-color: var(--color-hairline);
+  color: var(--color-mist);
+}
+
+.parameter-field {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 0.4rem 0.75rem;
+}
+
+.parameter-field label {
+  grid-column: 1 / -1;
+  font-size: 0.8rem;
+  color: var(--color-fog);
+}
+
+.parameter-field input[type='range'] {
+  accent-color: var(--color-water-blue);
+}
+
+.parameter-value {
+  font-family: var(--font-data);
+  font-size: 0.78rem;
+  color: var(--color-water-blue);
+  text-align: right;
+}

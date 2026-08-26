@@ -1,0 +1,111 @@
+.dashboard {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 3rem 1.5rem 4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.dashboard-header {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  max-width: 640px;
+}
+
+.dashboard-eyebrow {
+  font-family: var(--font-data);
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-water-blue);
+}
+
+h1 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(2rem, 4vw, 2.75rem);
+  background: linear-gradient(90deg, var(--color-grass-green), var(--color-sun-yellow) 55%, var(--color-water-blue));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.dashboard-subtitle {
+  margin: 0;
+  color: var(--color-fog);
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.readout-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 1rem;
+}
+
+.readout-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  padding: 1rem 1.2rem;
+  border-radius: 6px;
+  background: var(--color-panel-surface);
+  border: 1px solid var(--color-hairline);
+  border-top: 3px solid transparent;
+}
+
+.readout-card--grass {
+  border-top-color: var(--color-grass-green);
+}
+
+.readout-card--rabbits {
+  border-top-color: var(--color-sun-yellow);
+}
+
+.readout-card--foxes {
+  border-top-color: var(--color-water-blue);
+}
+
+.readout-card--ticks {
+  border-top-color: var(--color-hairline);
+}
+
+.readout-label {
+  font-family: var(--font-data);
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-fog);
+}
+
+.readout-value {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 700;
+}
+
+.chart-section {
+  padding: 1.5rem;
+  background: var(--color-panel-surface);
+  border: 1px solid var(--color-hairline);
+  border-radius: 6px;
+}
+
+.panel-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.25rem;
+}
+
+.isolation-warning {
+  padding: 1rem 1.25rem;
+  border-radius: 6px;
+  border: 1px solid var(--color-sun-yellow);
+  background: rgba(244, 196, 48, 0.08);
+  color: var(--color-sun-yellow);
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
